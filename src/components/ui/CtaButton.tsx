@@ -15,10 +15,14 @@ export function CtaButton({
   className = "",
 }: CtaButtonProps) {
   const prefersReducedMotion = useReducedMotion();
+  const isExternal = href.startsWith("http");
 
   return (
     <motion.a
       href={href}
+      {...(isExternal
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : {})}
       className={`inline-flex items-center justify-center rounded-full bg-zinc-900 px-8 py-3.5 text-sm font-medium tracking-wide text-white shadow-sm transition-colors hover:bg-zinc-800 ${className}`}
       whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
       whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}

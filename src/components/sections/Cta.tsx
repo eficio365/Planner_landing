@@ -1,3 +1,4 @@
+import { FUNDING_URL } from "@/lib/constants";
 import { CtaButton } from "@/components/ui/CtaButton";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Section } from "@/components/ui/Section";
@@ -23,7 +24,7 @@ export function Cta() {
           </p>
 
           <div className="mt-12 flex justify-center">
-            <CtaButton>지금 시작하기</CtaButton>
+            <CtaButton href={FUNDING_URL}>펀딩 바로가기</CtaButton>
           </div>
         </div>
       </FadeIn>

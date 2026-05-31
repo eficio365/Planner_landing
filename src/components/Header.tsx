@@ -1,5 +1,6 @@
 "use client";
 
+import { FUNDING_URL } from "@/lib/constants";
 import { motion, useReducedMotion } from "framer-motion";
 
 export function Header() {
@@ -20,10 +21,13 @@ export function Header() {
           Eisenhower Planner
         </a>
         <a
-          href="#cta"
+          href={FUNDING_URL}
+          {...(FUNDING_URL.startsWith("http")
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
           className="text-sm font-medium text-zinc-600 transition-colors hover:text-zinc-900"
         >
-          시작하기
+          펀딩 바로가기
         </a>
       </div>
     </motion.header>
